@@ -47,7 +47,7 @@
     const canvas = document.getElementById('field'), ctx = canvas.getContext('2d');
     const img = new Image(); img.src = './static/images/robochief-top.png';
     const HINTS = {
-      chase: 'Move the mouse or drag a finger, the robot follows (11 kg, up to 5 m/s² and 10 m/s).',
+      chase: 'Move the mouse or drag a finger, the robot follows (11 kg, up to 5 m/s² and 8 m/s).',
       goal: 'Click or tap to set a goal, drag to set its orientation.',
       waypoints: 'Tap to add waypoints, then press Go. The robot follows a Catmull-Rom spline through them.',
     };
@@ -91,7 +91,7 @@
     function turnTowards(want, rate, dt) { robot.ang += wrap(want - robot.ang) * Math.min(1, rate * dt); }
 
     // Physical limits, same in every mode. Velocities are in m/s; the screen scale is the robot's 0.44 m diameter.
-    const MASS = 11, AMAX = 5, VMAX = 10, DIAM = 0.44; // kg, m/s², m/s, m
+    const MASS = 11, AMAX = 5, VMAX = 8, DIAM = 0.44; // kg, m/s², m/s, m
     const FMAX = MASS * AMAX;                            // 55 N: the most the drive can push
     const ppm = () => size / DIAM;                       // px per metre
 
